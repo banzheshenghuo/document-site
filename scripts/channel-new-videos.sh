@@ -94,7 +94,7 @@ def existing_ids():
             pass
     if os.path.isdir(shots_dir):
         ids.update(os.listdir(shots_dir))
-    for meta in glob.glob(os.path.join(output_dir, "*.meta.json")):
+    for meta in glob.glob(os.path.join(output_dir, "**", "*.meta.json"), recursive=True):
         try:
             with open(meta, encoding="utf-8") as fh:
                 vid = json.load(fh).get("video_id")
